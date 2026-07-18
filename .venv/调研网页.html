@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python副业可行性报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'PingFang SC', sans-serif;
+            background-color: #FFFFFF;
+        }
+        .card {
+            background-color: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 1.25rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+            position: relative;
+        }
+        .card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+        .highlight-gradient-blue {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0), rgba(59, 130, 246, 0.05));
+        }
+        .highlight-gradient-green {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0), rgba(34, 197, 94, 0.05));
+        }
+        .highlight-gradient-purple {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0), rgba(168, 85, 247, 0.05));
+        }
+        .highlight-gradient-orange {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0), rgba(249, 115, 22, 0.05));
+        }
+        .highlight-gradient-red {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0), rgba(239, 68, 68, 0.05));
+        }
+        .highlight-gradient-cyan {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0), rgba(6, 182, 212, 0.05));
+        }
+        .text-gradient-blue {
+            background: linear-gradient(to right, #3B82F6, #1E40AF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-green {
+            background: linear-gradient(to right, #22C55E, #15803D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-purple {
+            background: linear-gradient(to right, #A855F7, #7E22CE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-orange {
+            background: linear-gradient(to right, #F97316, #C2410C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-red {
+            background: linear-gradient(to right, #EF4444, #B91C1C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-cyan {
+            background: linear-gradient(to right, #06B6D4, #0891B2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <div class="max-w-7xl mx-auto p-4 md:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6">
+            <!-- 标题卡片 -->
+            <div class="card md:col-span-4 p-8 flex flex-col justify-center items-center text-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-blue"></div>
+                <div class="relative z-10">
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-4">Python副业月入1000元</h1>
+                    <p class="text-xl md:text-2xl text-gray-500 mb-6">初级水平 · 每周12小时 · 可行性报告</p>
+                    <div class="flex flex-wrap justify-center gap-4 text-sm">
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full">数据分析</span>
+                        <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full">办公自动化</span>
+                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full">接单攻略</span>
+                        <span class="bg-orange-100 text-orange-800 px-4 py-2 rounded-full">风险规避</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 核心结论卡片 -->
+            <div class="card md:col-span-4 p-8 flex flex-col justify-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-green"></div>
+                <div class="relative z-10">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-bullseye text-green-500 mr-3"></i>核心结论
+                    </h2>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        对于Python技能处于初级水平、每周可稳定投入12小时、具备数据分析和自动化办公基础的从业者而言，
+                        <span class="font-bold text-green-600">通过接单实现每月1000元左右的副业收入是完全可行的</span>。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 市场需求卡片 -->
+            <div class="card md:col-span-2 p-8 flex flex-col justify-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-purple"></div>
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-chart-line text-purple-500 mr-3"></i>市场需求分析
+                    </h3>
+                    <div class="h-64">
+                        <canvas id="marketDemandChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 技能要求卡片 -->
+            <div class="card md:col-span-2 p-8 flex flex-col justify-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-blue"></div>
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-cogs text-blue-500 mr-3"></i>核心技能要求
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fa-solid fa-table text-blue-500 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Pandas</h4>
+                                <p class="text-gray-600 text-sm">数据处理与分析</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fa-solid fa-file-excel text-green-500 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">OpenPyXL</h4>
+                                <p class="text-gray-600 text-sm">Excel文件处理</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fa-solid fa-download text-purple-500 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Requests</h4>
+                                <p class="text-gray-600 text-sm">基础数据采集</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目类型卡片 -->
+            <div class="card md:col-span-2 p-8 flex flex-col justify-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-orange"></div>
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-tasks text-orange-500 mr-3"></i>适合的项目类型
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="bg-white/50 p-3 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-gray-800 text-sm">Excel/CSV数据合并与报表自动化</h4>
+                            <p class="text-gray-600 text-xs">200-1000元/单</p>
+                        </div>
+                        <div class="bg-white/50 p-3 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-gray-800 text-sm">PDF数据提取与处理</h4>
+                            <p class="text-gray-600 text-xs">300-800元/单</p>
+                        </div>
+                        <div class="bg-white/50 p-3 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-gray-800 text-sm">简单的网页内容采集</h4>
+                            <p class="text-gray-600 text-xs">200-1000元/单</p>
+                        </div>
+                        <div class="bg-white/50 p-3 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-gray-800 text-sm">报表生成与数据可视化分析</h4>
+                            <p class="text-gray-600 text-xs">500-3000元/单</p>
+                        </div>
+                        <div class="bg-white/50 p-3 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-gray-800 text-sm">业务流程自动化脚本</h4>
+                            <p class="text-gray-600 text-xs">300-2000元/单</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 接单渠道卡片 -->
+            <div class="card md:col-span-2 p-8 flex flex-col justify-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-cyan"></div>
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-map-location-dot text-cyan-500 mr-3"></i>推荐接单渠道
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-white/50 p-4 rounded-lg border border-gray-200">
+                            <div class="flex items-center mb-2">
+                                <span class="bg-cyan-100 text-cyan-800 text-xs px-2 py-1 rounded-full mr-2">首选</span>
+                                <h4 class="font-bold text-gray-800">综合电商平台</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm">闲鱼、淘宝、拼多多</p>
+                        </div>
+                        <div class="bg-white/50 p-4 rounded-lg border border-gray-200">
+                            <div class="flex items-center mb-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-2">次选</span>
+                                <h4 class="font-bold text-gray-800">垂直外包平台</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm">码市、开源众包、一品威客</p>
+                        </div>
+                        <div class="bg-white/50 p-4 rounded-lg border border-gray-200">
+                            <div class="flex items-center mb-2">
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full mr-2">潜力</span>
+                                <h4 class="font-bold text-gray-800">技术社区与私域</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm">掘金、CSDN、知乎、小红书</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 时间投入卡片 -->
+            <div class="card md:col-span-2 p-8 flex flex-col justify-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-blue"></div>
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-clock text-blue-500 mr-3"></i>时间投入与收益测算
+                    </h3>
+                    <div class="h-64">
+                        <canvas id="timeInvestmentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 风险规避卡片 -->
+            <div class="card md:col-span-2 p-8 flex flex-col justify-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-red"></div>
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-shield-halved text-red-500 mr-3"></i>主要风险规避
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-exclamation-triangle text-red-500 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">需求变更风险</h4>
+                                <p class="text-gray-600 text-xs">书面确认需求，明确变更收费标准</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-exclamation-triangle text-red-500 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">跑单风险</h4>
+                                <p class="text-gray-600 text-xs">通过平台交易，收取定金再开工</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-exclamation-triangle text-red-500 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">验收争议风险</h4>
+                                <p class="text-gray-600 text-xs">明确验收标准，提供测试方案</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-exclamation-triangle text-red-500 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">技术合规风险</h4>
+                                <p class="text-gray-600 text-xs">只接合规项目，保护客户数据</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 执行路线图卡片 -->
+            <div class="card md:col-span-4 p-8">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-green"></div>
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fa-solid fa-route text-green-500 mr-3"></i>分阶段执行路线图
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white/50 p-6 rounded-lg border border-gray-200">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                                <span class="font-bold text-green-500">1</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-2">启动准备（1-2周）</h4>
+                            <ul class="text-gray-600 text-sm space-y-1">
+                                <li>• 掌握核心库（Pandas, OpenPyXL）</li>
+                                <li>• 打造3-5个项目案例</li>
+                                <li>• 设置电商平台接单入口</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/50 p-6 rounded-lg border border-gray-200">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                                <span class="font-bold text-blue-500">2</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-2">接第一单（3-4周）</h4>
+                            <ul class="text-gray-600 text-sm space-y-1">
+                                <li>• 采用低价引流策略</li>
+                                <li>• 选择需求明确的小项目</li>
+                                <li>• 积累真实客户案例</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/50 p-6 rounded-lg border border-gray-200">
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                                <span class="font-bold text-purple-500">3</span>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-2">稳定收入（1-3个月）</h4>
+                            <ul class="text-gray-600 text-sm space-y-1">
+                                <li>• 优先接高性价比单</li>
+                                <li>• 逐步提高报价</li>
+                                <li>• 积累长期复购客户</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 成功案例卡片 -->
+            <div class="card md:col-span-4 p-8">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-purple"></div>
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                        <i class="fa-solid fa-lightbulb text-purple-500 mr-3"></i>真实成功案例
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white/50 p-6 rounded-lg border border-gray-200">
+                            <div class="flex items-center mb-3">
+                                <i class="fa-solid fa-user-tie text-blue-500 mr-2"></i>
+                                <h4 class="font-bold text-gray-800">案例一：HR考勤表合并</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">为某企业HR部门开发脚本，合并50个部门的考勤表，统计每个人的迟到总次数。</p>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">代码量：几十行</span>
+                                <span class="font-bold text-blue-600">报价：800元</span>
+                            </div>
+                        </div>
+                        <div class="bg-white/50 p-6 rounded-lg border border-gray-200">
+                            <div class="flex items-center mb-3">
+                                <i class="fa-solid fa-chart-pie text-green-500 mr-2"></i>
+                                <h4 class="font-bold text-gray-800">案例二：年会数据可视化大屏</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm mb-3">为某科技公司开发年会数据可视化大屏，从Excel数据到动态可筛选图表。</p>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500">开发时间：2天</span>
+                                <span class="font-bold text-green-600">报价：3000-8000元</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最终建议卡片 -->
+            <div class="card md:col-span-4 p-8 flex flex-col justify-center">
+                <div class="absolute top-0 left-0 w-full h-full highlight-gradient-orange"></div>
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-star text-orange-500 mr-3"></i>最终建议
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-white/50 p-4 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-gray-800 mb-2">方向精准优先</h4>
+                            <p class="text-gray-600 text-sm">集中精力在办公自动化、报表生成这类精准赛道上，形成独特竞争力。</p>
+                        </div>
+                        <div class="bg-white/50 p-4 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-gray-800 mb-2">速度优先</h4>
+                            <p class="text-gray-600 text-sm">不要追求完美的技术储备，边做边学，带着实际问题去学习提升。</p>
+                        </div>
+                        <div class="bg-white/50 p-4 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-gray-800 mb-2">回款优先</h4>
+                            <p class="text-gray-600 text-sm">对于新手而言，积累真实客户案例和好评比追求高利润更重要。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    // 市场需求图表
+    const marketDemandCtx = document.getElementById('marketDemandChart').getContext('2d');
+    const marketDemandChart = new Chart(marketDemandCtx, {
+        type: 'bar',
+        data: {
+            labels: ['办公自动化', '数据处理', '简单爬虫', '可视化报表', '全栈开发'],
+            datasets: [{
+                label: '需求数量（相对值）',
+                data: [85, 90, 65, 70, 40],
+                backgroundColor: [
+                    'rgba(59, 130, 246, 0.6)',
+                    'rgba(34, 197, 94, 0.6)',
+                    'rgba(168, 85, 247, 0.6)',
+                    'rgba(249, 115, 22, 0.6)',
+                    'rgba(239, 68, 68, 0.6)'
+                ],
+                borderColor: [
+                    'rgba(59, 130, 246, 1)',
+                    'rgba(34, 197, 94, 1)',
+                    'rgba(168, 85, 247, 1)',
+                    'rgba(249, 115, 22, 1)',
+                    'rgba(239, 68, 68, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: 'Python副业项目需求分布',
+                    font: {
+                        size: 14
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.05)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+    // 时间投入与收益图表
+    const timeInvestmentCtx = document.getElementById('timeInvestmentChart').getContext('2d');
+    const timeInvestmentChart = new Chart(timeInvestmentCtx, {
+        type: 'line',
+        data: {
+            labels: ['第1周', '第2周', '第3周', '第4周', '第5周', '第6周', '第7周', '第8周'],
+            datasets: [{
+                label: '累计投入时间(小时)',
+                data: [12, 24, 36, 48, 60, 72, 84, 96],
+                borderColor: 'rgba(59, 130, 246, 1)',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                tension: 0.4,
+                fill: true,
+                yAxisID: 'y'
+            }, {
+                label: '累计收入(元)',
+                data: [0, 0, 500, 1000, 1500, 2000, 2500, 3000],
+                borderColor: 'rgba(34, 197, 94, 1)',
+                backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                tension: 0.4,
+                fill: true,
+                yAxisID: 'y1'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false,
+            },
+            plugins: {
+                title: {
+                    display: true,
+                    text: '时间投入与收入增长曲线',
+                    font: {
+                        size: 14
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: {
+                        display: true,
+                        text: '投入时间(小时)'
+                    },
+                    grid: {
+                        color: 'rgba(0, 0, 0, 0.05)'
+                    }
+                },
+                y1: {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: {
+                        display: true,
+                        text: '累计收入(元)'
+                    },
+                    grid: {
+                        drawOnChartArea: false,
+                    },
+                }
+            }
+        }
+    });
+</script>
+</html>

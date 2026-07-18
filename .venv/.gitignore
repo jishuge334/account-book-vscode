@@ -1,0 +1,20 @@
+# Python缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+.venv/
+# 环境变量（保护你的SQLiteCloud密钥！重要）
+.env
+# Excel导出文件、图片
+*.xlsx
+*.png
+# VS Code配置
+.vscode/
+# 系统文件
+.DS_Store
+Thumbs.db
+# 日志、临时文件
+*.log
